@@ -1,0 +1,5 @@
+# Roel's defaults
+
+- Writing, refactoring or reviewing code: follow the `roel-code-style` skill. The project's own style docs win where they speak.
+- Starting a feature, report, script or UI from a request, or shipping straight to production: run the `roel-think-first` skill before writing code.
+- After a code change beyond a few lines: have the `roel-style-reviewer` agent review it, fix its findings, then report the work as done.
