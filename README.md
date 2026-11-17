@@ -27,13 +27,14 @@ Mi estilo de código y mi forma de trabajar, empaquetados para Claude Code, para
    ./install.sh
    ```
 
-   Crea un enlace simbólico por cada skill en `~/.claude/skills/` y por cada agente en `~/.claude/agents/`. Si ya existe un archivo o carpeta real con ese nombre, lo salta y lo avisa (`skip: ...`); bórralo o renómbralo y vuelve a correrlo.
+   Hace dos cosas:
 
-3. Copia el contenido de `CLAUDE.md.global` a `~/.claude/CLAUDE.md`. Si ese archivo ya tiene otras instrucciones, agrega las líneas al final en vez de reemplazarlo.
+   - Crea un enlace simbólico por cada skill en `~/.claude/skills/` y por cada agente en `~/.claude/agents/`. Si ya existe un archivo o carpeta real con ese nombre, lo salta y lo avisa (`skip: ...`); bórralo o renómbralo y vuelve a correrlo.
+   - Escribe `CLAUDE.md.global` en `~/.claude/CLAUDE.md`, entre las marcas `<!-- roel-ai-skills:start -->` y `<!-- roel-ai-skills:end -->`. El resto del archivo no se toca. Si el archivo ya tenía otras instrucciones sin las marcas, agrega el bloque al final y avisa (`appended: ...`): borra a mano cualquier copia vieja de esas líneas que haya quedado arriba.
 
-4. Abre una sesión nueva de Claude Code. Las skills, los agentes y `CLAUDE.md` se cargan al iniciar la sesión.
+3. Abre una sesión nueva de Claude Code. Las skills, los agentes y `CLAUDE.md` se cargan al iniciar la sesión.
 
-5. Verifica: escribe `/roel-code-style` en la sesión; si aparece, quedó instalado. También puedes revisar los enlaces:
+4. Verifica: escribe `/roel-code-style` en la sesión; si aparece, quedó instalado. También puedes revisar los enlaces:
 
    ```bash
    ls -la ~/.claude/skills ~/.claude/agents
@@ -43,21 +44,17 @@ Mi estilo de código y mi forma de trabajar, empaquetados para Claude Code, para
 
 Los enlaces apuntan a este repositorio, así que lo que hay en la carpeta es lo que usa Claude Code.
 
-1. Trae los cambios:
+1. Corre el actualizador desde la carpeta del repositorio:
 
    ```bash
-   git pull
+   ./update.sh
    ```
 
-2. Si el cambio agregó una skill o un agente nuevo, vuelve a correr `./install.sh` para enlazarlo. Los archivos nuevos dentro de una skill existente (por ejemplo, una referencia nueva) no lo necesitan.
+   Hace `git pull --ff-only` y luego corre `./install.sh`, que enlaza cualquier skill o agente nuevo y sincroniza el bloque de `~/.claude/CLAUDE.md`. Si tienes commits locales que no están en el remoto, el pull se detiene; resuélvelo con git y vuelve a correrlo.
 
-3. Si cambió `CLAUDE.md.global`, copia el cambio a `~/.claude/CLAUDE.md`. Para ver si difieren:
+   Si editaste `CLAUDE.md.global` aquí mismo, sin pull, corre solo `./install.sh`.
 
-   ```bash
-   diff CLAUDE.md.global ~/.claude/CLAUDE.md
-   ```
-
-4. Abre una sesión nueva para que tome los cambios. Una sesión abierta no ve skills o agentes nuevos, ni cambios en las descripciones, en los agentes o en `CLAUDE.md`.
+2. Abre una sesión nueva para que tome los cambios. Una sesión abierta no ve skills o agentes nuevos, ni cambios en las descripciones, en los agentes o en `CLAUDE.md`.
 
 Para cambiar el estilo desde esta máquina: edita aquí, haz commit y push, y en las demás máquinas sigue los pasos de arriba.
 
