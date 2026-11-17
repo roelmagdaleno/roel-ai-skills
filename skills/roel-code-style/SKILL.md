@@ -9,7 +9,7 @@ Code that a person (or agent) understands on first read, months later: small cla
 
 ## Steps
 
-1. **Read the project's own rules first.** Look for `CLAUDE.md` / `AGENTS.md`, `docs/CODING_STYLE.md`, `docs/PHP.md`, `docs/JS.md`, `CODING_STANDARDS.md`, `CODE_CONVENTIONS.md`, the linter config (`phpcs.xml.dist`, `pint.json`, `eslint.config.*`) and the minimum versions (`composer.json` `require.php`, `package.json` `engines`). Where they speak, they win over this skill. A project-specific skill (such as `llcu-plugin-conventions`) also wins. This skill fills the gaps.
+1. **Read the project's own rules first.** Read `CLAUDE.md` / `AGENTS.md` and follow the style docs they point to; when they point to none, list the repository root and `docs/` for a style or conventions doc (names vary per project). Read the linter and formatter config (`phpcs.xml.dist`, `pint.json`, `biome.json`, `eslint.config.*`) and the minimum versions (`composer.json` `require.php`, `package.json` `engines`). Where they speak, they win over this skill. A project-specific skill (such as `llcu-plugin-conventions`) also wins. This skill fills the gaps.
 2. **Read the reference for each language you will touch:**
 
    | Writing | Read |
@@ -20,6 +20,7 @@ Code that a person (or agent) understands on first read, months later: small cla
    | CSS, Tailwind | [`references/css.md`](references/css.md) |
    | Laravel | [`references/laravel.md`](references/laravel.md) |
    | SQL, user input, REST/AJAX routes, auth, output of stored data | [`references/security.md`](references/security.md) |
+   | Setting up linters, formatters or static analysis | [`references/tooling.md`](references/tooling.md) |
 
 3. **Search before you write.** Before a helper, check the language's standard library, WordPress core / Laravel, and the project itself for something that already does it. Reuse it.
 4. **Write the code** following the principles below and the references.

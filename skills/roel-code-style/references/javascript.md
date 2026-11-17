@@ -1,11 +1,18 @@
 # JavaScript, TypeScript and Vue
 
-Vanilla JS in ES modules, one concern per file, bundled with esbuild. Formatting follows the project: WordPress JS style (four spaces, semicolons, spaces inside parentheses, Yoda) in WordPress plugins; the project's ESLint / Prettier config elsewhere (the `head-tags` monorepo uses two spaces and no semicolons).
+Vanilla JS in ES modules, one concern per file, built with Vite, linted and formatted with Biome.
+
+## Lint and format
+
+- Biome is the linter and formatter for JS, TS, JSON and CSS: one tool, one `biome.json`, much faster than ESLint plus Prettier. Run `biome check` before finishing; `biome check --write` applies its fixes.
+- A project that already uses ESLint / Prettier keeps them until Roel decides to migrate (`biome migrate eslint`, `biome migrate prettier`).
+- WordPress plugins: four spaces, semicolons, single quotes. For spaces inside parentheses, set Biome's `delimiterSpacing` when the installed version has it. Turn off `style/noYodaExpression`, since WordPress style writes Yoda conditions.
+- Vue files: Biome's Vue support is recent (2.3+); check the installed version's docs and keep `eslint-plugin-vue` when the project already has it.
 
 ## Modules and build
 
 - Write ES modules with `import` / `export`. Split behaviour by file and import it where it is used.
-- esbuild bundles the entry into one IIFE for the browser. Never edit the build output; commit it with the source when the project ships without Node (WordPress plugins).
+- Vite builds the entry. For a WordPress plugin, use library mode with one IIFE output (`build.lib` with `formats: [ 'iife' ]`). A project that already builds with another bundler keeps it. Never edit the build output; commit it with the source when the project ships without Node (WordPress plugins).
 - Pin runtime dependencies exactly in `package.json` and bundle them. A library comes from the package manager, never a copied file. A new dependency is a question for Roel.
 - Browser support: Baseline *widely available* features without a fallback; anything newer behind feature detection with a fallback. No polyfills.
 

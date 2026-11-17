@@ -1,19 +1,19 @@
 # WordPress plugins and themes
 
-[WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/) for PHP, JS and CSS, with one override everywhere: **four spaces, never tabs**. The reference shape is `wp-bullet-head-tags-manager` (`docs/CODING_STYLE.md`) and `wp-bullet-plugin-manager` (`docs/PHP.md`, `docs/JS.md`). When unsure how something looks, read one of them.
+[WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/) for PHP, JS and CSS, with one override everywhere: **four spaces, never tabs**.
 
 ## Identifiers
 
 Pick one prefix family per plugin and use it everywhere, recorded in the project's style doc:
 
-| What | Example (`wp-bullet-head-tags-manager`) |
+| What | Example (`acme-seo`) |
 |---|---|
-| Namespace | `WPB\HeadTagsManager\` → `src/` |
-| Constants | `WPB_HTM_VERSION`, `WPB_HTM_PLUGIN_PATH`, `WPB_HTM_PLUGIN_URL` in `constants.php` |
-| Hooks, globals, query args | `wpb_htm_` |
-| CSS classes and ids | `wpb-htm-` |
-| Options, meta | `wp_bullet_head_tags_manager_` |
-| REST namespace | `wpb-htm/v1` |
+| Namespace | `Acme\Seo\` → `src/` |
+| Constants | `ACME_SEO_VERSION`, `ACME_SEO_PLUGIN_PATH`, `ACME_SEO_PLUGIN_URL` in `constants.php` |
+| Hooks, globals, query args | `acme_seo_` |
+| CSS classes and ids | `acme-seo-` |
+| Options, meta | `acme_seo_` |
+| REST namespace | `acme-seo/v1` |
 
 Keep the version in sync in the plugin header, the version constant and `composer.json`.
 
@@ -51,9 +51,9 @@ WordPress usually has it. Check before writing a helper: `wp_parse_args()`, `wp_
 
 ## JavaScript and CSS in plugins
 
-- ES modules bundled with esbuild into one IIFE (`'use strict'` banner), readable and `.min` builds, build output committed with the source change. See [`javascript.md`](javascript.md).
+- ES modules built with Vite into one IIFE, readable and `.min` builds, build output committed with the source change. Vite also builds the plugin's CSS. See [`javascript.md`](javascript.md).
 - No framework in plugins. lit-html for templates that redraw; block editor work uses `@wordpress/scripts` and JSX.
-- CSS: WordPress admin classes first; plugin CSS scoped under the plugin's prefix class. See [`css.md`](css.md).
+- CSS: plain CSS by default, Tailwind only where the project already uses it. WordPress admin classes first; plugin CSS scoped under the plugin's prefix class. See [`css.md`](css.md).
 
 ## Verifying
 

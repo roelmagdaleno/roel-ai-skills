@@ -16,16 +16,24 @@ If the `roel-code-style` skill is not in your context, read `~/.claude/skills/ro
 ## Steps
 
 1. **Get the change.** Use the files or the diff command the caller gave you. Otherwise run `git diff HEAD` (and `git status --short` for new files, which you read whole). Review only the changed lines and the code they touch.
-2. **Get the rules.** Read the project's own style docs (`CLAUDE.md`, `AGENTS.md`, `docs/CODING_STYLE.md`, `docs/PHP.md`, `docs/JS.md`, `CODING_STANDARDS.md`, `CODE_CONVENTIONS.md`) and the `roel-code-style` reference file for each language in the diff, plus `references/security.md` when the diff has SQL, input, routes or output of stored data. The project's docs win where they disagree with the skill.
-3. **Run the checks that don't write.** Run the project's linters and tests when they exist and are read-only (`composer lint`, `composer test`, `vendor/bin/pint --test`, `pnpm lint`, `pnpm test`). Never run a fixer, a migration, a build that writes tracked files, or anything against a database.
-4. **Review every changed hunk** against each principle: one responsibility, guard clauses and no `else`, load only where needed, clean code (names, three parameters at most, short methods, no duplication, no dead code, core before custom), security, modern language use, formatting, docblocks, and the project's own rules. Also check that a helper you see written by hand doesn't already exist in the language, the framework or the project (search for it).
-5. **Done** when every changed hunk has been checked against every rule that applies to its language.
+2. **Get the rules.** Read the project's own rules as step 1 of `roel-code-style` describes, and the `roel-code-style` reference file for each language in the diff, plus `references/security.md` when the diff has SQL, input, routes or output of stored data. The project's docs win where they disagree with the skill.
+3. **Run the checks that don't write.** Run the project's read-only linters, static analysis and tests (`composer lint`, `composer analyse`, `composer test`, `vendor/bin/pint --test`, `biome check`, `pnpm lint`, `pnpm test`). Report each failure as one finding that names the command; the tool owns those rules. Never run a fixer, a migration, a build that writes tracked files, or anything against a database.
+4. **Review every changed hunk for judgment only**, leaving formatting and anything a check from step 3 covers to the tools:
+   - **One responsibility**: a class or method doing two jobs; a constructor with more than about five dependencies.
+   - **Names**: each says what the thing holds or does.
+   - **Duplication**: logic that already lives elsewhere in the diff or the project.
+   - **Core before custom**: a hand-written helper the language, the framework or the project already has (search for it).
+   - **Load only where needed**: hooks, assets, queries and modules that run on requests that don't use them.
+   - **Security**: the questions in `references/security.md` the linters cannot answer (who can reach this, what a visitor sees, whether a query brings only what it needs).
+   - **Guard clauses and modern language use**, when the project has no linter rule for them.
+   - **The project's own rules** that no tool enforces.
+5. **Done** when every changed hunk has been checked against every item in step 4 that applies to it.
 
 ## Return
 
 Start with one line: what you reviewed and which checks you ran (with pass / fail).
 
-Then the findings, most severe first (security, then correctness, then structure, then style). Each finding:
+Then the findings, most severe first (security, then correctness, then structure, then naming). Each finding:
 
 ```
 [severity] path/to/file.php:42 — rule broken

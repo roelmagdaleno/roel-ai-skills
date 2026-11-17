@@ -11,7 +11,7 @@ Roel is hired to solve a problem, not to type code. Once the problem is solved o
 
 ### 1. State the problem
 
-Write one or two sentences: who asked (Mike at WP Bullet, Matt at LLC University, a client), what outcome they want, and what they will **do** with the result. "A list of pages without a CTA" becomes "Matt wants to find the pages losing conversions so his team can add CTAs to them".
+Write one or two sentences: who asked (Mike, Matt, a client), what outcome they want, and what they will **do** with the result. "A list of pages without a CTA" becomes "Matt wants to find the pages losing conversions so his team can add CTAs to them".
 
 ### 2. Interrogate the request
 
@@ -47,16 +47,13 @@ Before showing the result, look at it as the requester would. Ask "Would Mike li
 - **Consistency**: a fix to one row, card or message is applied to every one of its kind.
 - **Can something go away?** Remove sections that add nothing.
 
-When the project has a UI guide (such as `docs/UI_TASTE.md` or `COPY_STYLE.md`), read it first: it holds what the requester already approved and rejected. When Roel relays a rejection that applies beyond one screen, add it to that guide.
-
 The pass is done when every check above holds or Roel has been told which one does not and why.
 
 ## Straight to production (cowboy coding)
 
-Matt often wants a change live on production to see how real users use it, instead of reviewing it on staging. When the work ships that way, make trying it live safe:
+Changes often ship straight to production: release, watch how it behaves, and fix any error right away. Ship it ungated unless Roel asks for a feature flag. Make that loop fast and safe:
 
-- **Gate it**: behind a setting, a feature flag, a query argument or an administrator-only check, so it can be seen live before every visitor gets it.
-- **Reversible in one step**: turning it off restores the old behaviour, with no data lost. Say how to turn it off when you report.
+- **Easy to undo**: the change lands as its own commit, so a revert restores the old behaviour with no data lost.
 - **Data stays safe**: no destructive migration or bulk write without a backup and Roel's explicit go-ahead. Confirm the environment before running SQL (see `roel-code-style` → security).
 - **Fail quietly**: an error in the new code falls back to the old output instead of breaking the page, and gets logged.
 - **Cheap**: it costs nothing on requests that don't use it.

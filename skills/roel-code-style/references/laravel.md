@@ -1,6 +1,6 @@
 # Laravel
 
-The same principles (one responsibility, guard clauses, load only where needed, secure by default) in Laravel's own conventions. Formatting is Laravel Pint: run `vendor/bin/pint --dirty` before finishing. When the project has Laravel Boost guidelines (`.ai/guidelines`, `boost.json`, or a Boost MCP server), follow them and use its documentation search for the installed versions.
+The same principles (one responsibility, guard clauses, load only where needed, secure by default) in Laravel's own conventions. Formatting is Laravel Pint: run `vendor/bin/pint --dirty` before finishing. Styles are Tailwind ([`css.md`](css.md)); front-end code follows [`javascript.md`](javascript.md). When the project has Laravel Boost guidelines (`.ai/guidelines`, `boost.json`, or a Boost MCP server), follow them and use its documentation search for the installed versions.
 
 ## Structure
 
