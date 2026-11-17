@@ -49,6 +49,8 @@ Before showing the result, look at it as the requester would. Ask "Would Mike li
 
 The pass is done when every check above holds or Roel has been told which one does not and why.
 
+When the result is UI, UX or copy that Mike will see, have the `roel-mike-reviewer` agent look at it last (pass the URL or screenshots and the previous version, if any), then fix its findings. When Roel shares new feedback from Mike, add it to `references/mike-feedback.md`.
+
 ## Straight to production (cowboy coding)
 
 Changes often ship straight to production: release, watch how it behaves, and fix any error right away. Ship it ungated unless Roel asks for a feature flag. Make that loop fast and safe:
