@@ -15,11 +15,51 @@ Mi estilo de código y mi forma de trabajar, empaquetados para Claude Code, para
 
 ## Instalar
 
-```bash
-./install.sh
-```
+1. Clona el repositorio donde quieras tenerlo:
 
-Enlaza cada skill a `~/.claude/skills/` y cada agente a `~/.claude/agents/`. Editar los archivos aquí actualiza lo que usa Claude Code. Luego agrega el contenido de `CLAUDE.md.global` a `~/.claude/CLAUDE.md`.
+   ```bash
+   git clone git@github.com:roelmagdaleno/roel-ai-skills.git ~/Code/Roel/roel-ai-skills
+   ```
+
+2. Corre el instalador desde la carpeta del repositorio:
+
+   ```bash
+   ./install.sh
+   ```
+
+   Crea un enlace simbólico por cada skill en `~/.claude/skills/` y por cada agente en `~/.claude/agents/`. Si ya existe un archivo o carpeta real con ese nombre, lo salta y lo avisa (`skip: ...`); bórralo o renómbralo y vuelve a correrlo.
+
+3. Copia el contenido de `CLAUDE.md.global` a `~/.claude/CLAUDE.md`. Si ese archivo ya tiene otras instrucciones, agrega las líneas al final en vez de reemplazarlo.
+
+4. Abre una sesión nueva de Claude Code. Las skills, los agentes y `CLAUDE.md` se cargan al iniciar la sesión.
+
+5. Verifica: escribe `/roel-code-style` en la sesión; si aparece, quedó instalado. También puedes revisar los enlaces:
+
+   ```bash
+   ls -la ~/.claude/skills ~/.claude/agents
+   ```
+
+## Actualizar
+
+Los enlaces apuntan a este repositorio, así que lo que hay en la carpeta es lo que usa Claude Code.
+
+1. Trae los cambios:
+
+   ```bash
+   git pull
+   ```
+
+2. Si el cambio agregó una skill o un agente nuevo, vuelve a correr `./install.sh` para enlazarlo. Los archivos nuevos dentro de una skill existente (por ejemplo, una referencia nueva) no lo necesitan.
+
+3. Si cambió `CLAUDE.md.global`, copia el cambio a `~/.claude/CLAUDE.md`. Para ver si difieren:
+
+   ```bash
+   diff CLAUDE.md.global ~/.claude/CLAUDE.md
+   ```
+
+4. Abre una sesión nueva para que tome los cambios. Una sesión abierta no ve skills o agentes nuevos, ni cambios en las descripciones, en los agentes o en `CLAUDE.md`.
+
+Para cambiar el estilo desde esta máquina: edita aquí, haz commit y push, y en las demás máquinas sigue los pasos de arriba.
 
 ## Uso manual
 
