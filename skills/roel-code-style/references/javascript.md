@@ -30,7 +30,7 @@ Vanilla JS in ES modules, one concern per file, built with Vite, linted and form
 - Optional chaining and `??` over hand-written guards; `||` where an empty string should also fall back.
 - Current built-ins: `items.at( -1 )`, `list.toSorted()`, `Object.groupBy()`, `structuredClone()`, `node.isConnected`. A `catch` that ignores the error omits it: `catch { ... }`.
 - Names: `camelCase` for functions and variables, whole words, verbs for functions, `is` / `has` / `should` for booleans. Keys from the server stay as sent (`must_have`).
-- Blank line after a block, after a group of declarations, and before a `return` that is not first in its block.
+- Blank line after a group of declarations and before a `return` that is not first in its block.
 - JSDoc on every exported function and object method in WordPress plugins (`@since`, types in braces, `@return {void}` included). Every file starts with a docblock saying what it holds.
 
 ## DOM and data

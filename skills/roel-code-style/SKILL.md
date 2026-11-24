@@ -53,6 +53,20 @@ Run code, register hooks, enqueue scripts and styles, and query data only on the
 - Three parameters at most. More becomes a value object (or an array shape) the caller builds.
 - Short methods at one level of abstraction. A method you need a comment to split into parts is several methods.
 - One home per rule: logic needed twice moves to one place both call.
+- PHP, JavaScript and TypeScript: blank line before and after a statement that spans several lines (a call, array, closure, chain or block), except at the edges of its block. Single-line statements that belong together stay together. A comment above a statement belongs to that statement.
+
+  ```php
+  wp_enqueue_script(
+      self::HANDLE,
+      $url,
+  );
+
+  wp_add_inline_script(
+      self::HANDLE,
+      $data,
+  );
+  ```
+
 - Delete dead code: unused methods, imports, options, commented-out blocks, "legacy" branches. Git keeps the history.
 - Comments say what the code is and does, briefly. Reasons and history go in the commit message or `docs/`.
 
