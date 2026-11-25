@@ -20,7 +20,7 @@ Object-oriented, typed, namespaced PHP. Formatting comes from the project's lint
 ## Structure
 
 - One class, interface or enum per file, PSR-4 autoloaded, file named after the class. Run `composer dump-autoload` after adding or renaming one.
-- `src/<Module>/` per concern. Each module exposes a small surface; other modules use that surface, not its internals.
+- One folder per feature in `src/` ("Group by feature" in `SKILL.md`). Each module exposes a small surface; other modules use that surface, not its internals.
 - Interfaces for the seams (`Options`, `Request`, `Site`), with one `Wp*` / `Eloquent*` implementation that calls the framework. Logic classes take the interfaces in their constructor.
 
 ## Patterns
@@ -39,4 +39,4 @@ Every class, constant, property, method and enum case has a docblock in WordPres
 
 ## Tests
 
-PHPUnit (or Pest when the project uses it). `tests/<Module>/<Class>Test.php`. Test method names are sentences: `test_it_keeps_a_must_have_tag_in_place()`. Build state from in-memory doubles of the seams: no framework, database or superglobals in unit tests. Write the failing test first for pure logic.
+PHPUnit (or Pest when the project uses it). Test folders mirror `src/`; the file is `<Class>Test.php`. Test method names are sentences: `test_it_keeps_a_must_have_tag_in_place()`. Build state from in-memory doubles of the seams: no framework, database or superglobals in unit tests. Write the failing test first for pure logic.

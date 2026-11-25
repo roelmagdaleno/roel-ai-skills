@@ -30,10 +30,18 @@ Code that a person (or agent) understands on first read, months later: small cla
 
 ### One responsibility
 
-- A class or module does one job. A **god class** (hundreds of lines, methods about unrelated nouns: mail, Slack, SMS, settings) gets split into modules, one folder per concern, one class per job.
+- A class or module does one job. A **god class** (hundreds of lines, methods about unrelated nouns: mail, Slack, SMS, settings) gets split into modules, one class per job.
 - Wire the classes in one **composition root**: it builds the objects and passes each its dependencies through the constructor. Use static methods only for stateless helpers and named constructors (`from_value()`).
 - Depend on interfaces at the edges (**seams**): the framework, the database, HTTP, the clock. Logic behind a seam runs in a unit test without WordPress or Laravel.
 - A constructor that takes more than about five dependencies is a class doing two jobs.
+
+### Group by feature
+
+- Organize code in **vertical slices**: a folder is named after what the product does (`Comments`, `Embeds`), and holds everything that feature owns: logic, options, routes, markup, admin fields. Names for a kind of class (`Processors`, `Fields`, `Services`) scatter each feature over several folders.
+- A shared folder holds only what two or more features use, and is named after its job (`Markup`, rather than `Helpers` or `Utils`).
+- A folder is created with its first class, in a scaffold too.
+- The test: deleting a feature means deleting its folder, its tests and its lines in the composition root or a registry.
+- A framework's own layout wins (Laravel's `app/Http`, `app/Models`). When a project's docs or plan prescribe folders by kind of class, follow them and ask Roel about the layout before adding to it.
 
 ### Guard clauses
 

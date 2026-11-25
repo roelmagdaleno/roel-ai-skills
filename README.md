@@ -6,9 +6,9 @@ Mi estilo de código y mi forma de trabajar, empaquetados para Claude Code, para
 
 | Pieza | Tipo | Cuándo actúa |
 |---|---|---|
-| `skills/roel-code-style` | Skill | Al escribir, refactorizar o revisar código. Principios (una responsabilidad, guard clauses sin `else`, cargar solo donde se necesita, clean code, seguridad, código moderno) y referencias por lenguaje: PHP, WordPress, JS/TS/Vue, CSS (Tailwind o vanilla), Laravel, seguridad, tooling (PHPCS, Pint, PHPStan, Rector, Biome). |
+| `skills/roel-code-style` | Skill | Al escribir, refactorizar o revisar código. Principios (una responsabilidad, agrupar por feature, guard clauses sin `else`, cargar solo donde se necesita, clean code, seguridad, código moderno) y referencias por lenguaje: PHP, WordPress, JS/TS/Vue, CSS (Tailwind o vanilla), Laravel, seguridad, tooling (PHPCS, Pint, PHPStan, Rector, Biome). |
 | `skills/roel-think-first` | Skill | Al recibir un requerimiento de Mike, Matt o un cliente: pensamiento crítico antes de programar, pase de atención al detalle antes de entregar, y reglas para cowboy coding en producción. |
-| `agents/roel-style-reviewer` | Subagente | Al terminar un cambio: corre los linters y tests de solo lectura, y revisa con contexto limpio solo lo que una herramienta no puede (responsabilidades, nombres, duplicación, seguridad). Devuelve hallazgos; no edita. |
+| `agents/roel-style-reviewer` | Subagente | Al terminar un cambio: corre los linters y tests de solo lectura, y revisa con contexto limpio solo lo que una herramienta no puede (responsabilidades, ubicación de archivos, nombres, duplicación, seguridad). Devuelve hallazgos; no edita. |
 | `agents/roel-mike-reviewer` | Subagente | Último filtro antes de enseñarle UI, UX o copy a Mike: mira solo la pantalla (URL o screenshots, y la versión anterior), aplica sus reglas y su historial de feedback, y devuelve máximo cinco puntos como los diría Mike. No edita. |
 | `CLAUDE.md.global` | Instrucciones globales | Tres líneas que le dicen a Claude Code cuándo usar cada pieza. Se copian a `~/.claude/CLAUDE.md`. |
 
