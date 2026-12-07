@@ -1,6 +1,6 @@
 # WordPress plugins and themes
 
-[WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/) for PHP, JS and CSS, with one override everywhere: **four spaces, never tabs**.
+[WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/) for PHP, JS and CSS, indented with tabs. LLCU projects lint PHP with the `LLCU` standard ([`tooling.md`](tooling.md)).
 
 ## Identifiers
 
@@ -20,12 +20,21 @@ Keep the version in sync in the plugin header, the version constant and `compose
 ## PHP formatting (WPCS)
 
 - Spaces inside parentheses and around variable keys: `foo( $a, $b )`, `$tags[ $index ]`, `if ( ! $ok )`. A literal key has none: `$args['url']`.
-- Long array syntax `array( ... )`, including callables.
+- Short array syntax: `[ 'a', 'b' ]`, and `[]` when empty.
 - Yoda conditions: `null === $head`, `'script' === $tag->name`.
 - Align `=>` in multi-line arrays and `=` in consecutive assignments. Trailing commas in multi-line arrays and argument lists.
 - `snake_case` for methods, functions, properties and variables; `PascalCase` for classes and enum cases. No parameter named after a reserved word (`$default_value`, `$classes`).
 - File layout: `<?php`, blank line, `namespace`, alphabetical `use`, the `ABSPATH` guard, the class.
-- `composer lint` (PHPCS with `WordPress` + `PHPCompatibility`) passes before a commit. For one line the standard misreads: `// phpcs:ignore <Exact.Sniff> -- <Reason>.` on the line above. Never a bare `phpcs:ignore` or a file-wide `phpcs:disable`.
+- `composer lint` (PHPCS, set up as in [`tooling.md`](tooling.md)) passes before a commit. For one line the standard misreads: `// phpcs:ignore <Exact.Sniff> -- <Reason>.` on the line above. Never a bare `phpcs:ignore` or a file-wide `phpcs:disable`.
+
+## What the `LLCU` standard checks
+
+In a project that runs the `LLCU` standard, `composer lint` owns these rules, so a review leaves them to it:
+
+- **PHP formatting** above, except trailing commas in argument lists and the `ABSPATH` guard.
+- From [`php.md`](php.md): native types, a docblock on every class, function and property (not its tags), `final`, constructor promotion, `static fn` closures, `??` and `??=`, one-level ternaries, and the functions shared hosts disable.
+- From `SKILL.md`: guard clauses without `else`, three parameters at most (five in a constructor), nesting depth, unused and unsorted imports, and blank lines around control structures. Blank lines around multi-line calls and arrays stay a review rule.
+- The explicit autoload flag on `add_option()` and `update_option()`.
 
 ## Architecture
 

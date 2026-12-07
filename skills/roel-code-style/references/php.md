@@ -9,7 +9,7 @@ Object-oriented, typed, namespaced PHP. Formatting comes from the project's lint
 - `final` is the default for classes, except a class a test double extends.
 - Backed enums for closed sets. Resolve untrusted values with `tryFrom()` inside a tolerant factory (`Kind::from_value( $value )`), never `from()`.
 - Strict comparisons only (`===`, `in_array( $x, $list, true )`).
-- `match` over `switch`; `??` and `??=` over `isset()` ternaries. Ternaries stay one level; no short ternary `?:`.
+- `match` over `switch`; `??` and `??=` over `isset()` ternaries. Ternaries stay one level; the Elvis operator `?:` is fine.
 - First-class callables (`$this->organize( ... )`, `strlen( ... )`) over string or array callables.
 - Closures passed to array functions are `static fn` with typed parameters.
 - Typed class constants (`public const string OPTION = '...'`) and `#[\Override]` on overriding methods (8.3+).

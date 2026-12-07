@@ -20,7 +20,7 @@ Biome lints and formats CSS, the same tool as for JavaScript ([`javascript.md`](
 
 ## Plain CSS
 
-- Four-space indentation in WordPress projects. Scope every rule under the plugin's prefix class (`.acme-seo-page ...`). Classes and ids use the plugin prefix; state classes are `is-*`.
+- Tab indentation in WordPress projects. Scope every rule under the plugin's prefix class (`.acme-seo-page ...`). Classes and ids use the plugin prefix; state classes are `is-*`.
 - Custom properties for colors and spacing. In wp-admin use WordPress's admin variables (`--wp-admin-theme-color`) and dashicons.
 - Blank line between rule blocks, including inside `@media`.
 - Modern CSS that is Baseline widely available: nesting, `:has()`, `clamp()`, logical properties, container queries. Newer features behind `@supports` with a fallback.
