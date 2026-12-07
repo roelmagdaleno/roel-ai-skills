@@ -6,7 +6,7 @@ Vanilla JS in ES modules, one concern per file, built with Vite, linted and form
 
 - Biome is the linter and formatter for JS, TS, JSON and CSS: one tool, one `biome.json`, much faster than ESLint plus Prettier. Run `biome check` before finishing; `biome check --write` applies its fixes.
 - A project that already uses ESLint / Prettier keeps them until Roel decides to migrate (`biome migrate eslint`, `biome migrate prettier`).
-- WordPress plugins: four spaces, semicolons, single quotes. For spaces inside parentheses, set Biome's `delimiterSpacing` when the installed version has it. Turn off `style/noYodaExpression`, since WordPress style writes Yoda conditions.
+- WordPress plugins: tabs (Biome's default `indentStyle`), semicolons, single quotes. For spaces inside parentheses, set Biome's `delimiterSpacing` when the installed version has it. Turn off `style/noYodaExpression`, since WordPress style writes Yoda conditions.
 - Vue files: Biome's Vue support is recent (2.3+); check the installed version's docs and keep `eslint-plugin-vue` when the project already has it.
 
 ## Modules and build

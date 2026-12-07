@@ -6,8 +6,8 @@ Linters enforce every rule a machine can check, so reviews spend tokens only on 
 
 | Rule | Tool and setting |
 |---|---|
-| Formatting | WordPress: PHPCS with `WordPress` + `PHPCompatibility`, four spaces. Laravel: Pint. |
-| No `else`, guard clauses | WordPress: `SlevomatCodingStandard.ControlStructures.EarlyExit` (PHPCS). Laravel: `no_useless_else` and `no_superfluous_elseif` in `pint.json`. |
+| Formatting | WordPress, LLCU projects: `llcu/wordpress-coding-standards` (`<rule ref="LLCU"/>`), which bundles WPCS, PHPCompatibilityWP, Slevomat and the rules in "What the `LLCU` standard checks" in [`wordpress.md`](wordpress.md); install it as its README says. Other WordPress projects: PHPCS with `WordPress` + `PHPCompatibilityWP`. Tabs in both. Laravel: Pint. |
+| No `else`, guard clauses | WordPress: part of `LLCU`; elsewhere `SlevomatCodingStandard.ControlStructures.EarlyExit` (PHPCS). Laravel: `no_useless_else` and `no_superfluous_elseif` in `pint.json`. |
 | Types, dead code, strict comparisons | PHPStan (`szepeviktor/phpstan-wordpress` in WordPress, Larastan in Laravel), as high a level as the code passes. |
 | Modern PHP | Rector with `withPhpSets()` and `withPreparedSets( deadCode: true, codeQuality: true, earlyReturn: true )`. Review its diff before committing. |
 | Escaping, nonces, SQL | The `WordPress.Security` and `WordPress.DB` sniffs (part of `WordPress`). |

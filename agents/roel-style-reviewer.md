@@ -26,7 +26,7 @@ If the `roel-code-style` skill is not in your context, read `~/.claude/skills/ro
    - **Core before custom**: a hand-written helper the language, the framework or the project already has (search for it).
    - **Load only where needed**: hooks, assets, queries and modules that run on requests that don't use them.
    - **Security**: the questions in `references/security.md` the linters cannot answer (who can reach this, what a visitor sees, whether a query brings only what it needs).
-   - **Blank lines** around multi-line statements, as "Clean code" in `roel-code-style` describes; no tool checks them.
+   - **Blank lines** around multi-line statements, as "Clean code" in `roel-code-style` describes; the `LLCU` standard checks them only around control structures.
    - **Guard clauses and modern language use**, when the project has no linter rule for them.
    - **The project's own rules** that no tool enforces.
 5. **Done** when every changed hunk has been checked against every item in step 4 that applies to it.
